@@ -1,7 +1,11 @@
 # Upload Data
+Upload a new or existing object where {Id} is the identifier of the object.  
 `http://{URL}/upload/{Id}`
 
+As return value you will get the hash value for the uploaded Object.
+
 # Get full Data
+Resolves the Blockchain with all hashed values and returns the full object in JSON Format.  
 `http://{URL}/full?id={Id}[&index={revision}]`
 
 `http://{URL}/full?{lookupId}={LookupValue}[&index={revision}]`
