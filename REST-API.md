@@ -29,5 +29,11 @@ Example:
 # Search
 `http://{URL}/search?{free text}&$select=%23Name`
 
+# Show History
+Get all index,timestamp and hashid for a specific device.  
+`http://{URL}/history?id={Id}[&index={revision}]`
+
+`http://{URL}/history?{lookupId}={LookupValue}`
+
 
 
