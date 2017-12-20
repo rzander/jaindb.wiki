@@ -107,6 +107,7 @@ Storing "free Disk space" in bytes is not very useful as with every check that v
 * free Disk Space
 * Disk size
 * total Memory size  
+
 as in these cases it's fine if we know the rounded size in gigabytes.
 > Note: Normalizing data will help to deduplicate data where the exact value is not important.
 
