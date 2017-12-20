@@ -136,7 +136,7 @@ Device ID: 9qZpJhJqeRB2nZKCjX5i5MV5L
 jaindb validates your data and appends a new block on the blockchain of your device.
 
 # Query
-Jaindb provied a REST-API to query the uploaded data. Please check the [REST-API](https://github.com/rzander/jaindb/wiki/REST-API) refrence for all option.
+Jaindb provied a REST-API to query the uploaded data. Please check the [REST-API](https://github.com/rzander/jaindb/wiki/REST-API) refrence for all options.
 
 > Note: The following examples are using PowerShell, but you can also use PowerBI or any other tool that can handle JSON results.
 
@@ -144,7 +144,7 @@ Let's get back the date we have uploaded:
 `Invoke-RestMethod -Uri "http://192.168.2.146:5000/full?name=$($env:Computername)"`
 
 This will return the inventory from cache, so it includes the attributes tagged with '@'  
-To get the data from the blockchain, we have to specify the index:  
+To get the data from the blockchain, we have to specify the index (starting with 1, as 0 is the genesis block):  
 `Invoke-RestMethod -Uri "http://192.168.2.146:5000/full?name=$($env:Computername)&index=1"`
 
 To get a list of history data with all the indexes and timestamps for your computer:  
@@ -155,4 +155,7 @@ If you want to know all current Computernames and Operating-Systems in your jain
 
 To also get historical data to e.g. chart the progress of your Win10 rollout:   
 `PS C:\WINDOWS\system32> Invoke-RestMethod -Uri 'http://192.168.2.146:5000/queryall?OS.Caption,OS.Version&$select=%23Name,_date'`
+
+Sometimes it's also important to know what has changed. The current example gets the difference from current data to index 2:  
+`Invoke-RestMethod -Uri "http://192.168.2.146:5000/diff?name=$($env:Computername)&index=2,mode=0"`
 
