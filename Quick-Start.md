@@ -122,7 +122,7 @@ In this case, the class "BIOS" will be added (by using -AppendObject) to the Roo
 Jaindb can only handle JSON Objects. One of the last steps in invetory.ps1 will convert the $object into a JSON string:  
 `$con = $object | ConvertTo-Json -Compress`
 
-The JSON will is now ready to get upload by using the jaindb Rest-API:  
+The JSON-String is now ready to get upload by using the jaindb Rest-API:  
 `Invoke-RestMethod -Uri "%LocalURL%/upload/$($id)" -Method Post -Body $con -ContentType "application/json; charset=utf-8"
 `
 > "%LocalURL%" will be automatically replaced with the Docker-Variable if you are using the 'getps' method of the REST-API
