@@ -4,7 +4,7 @@ Windows 10 Servicing example by using [Power-BI](https://powerbi.microsoft.com) 
 ![Chart](https://github.com/rzander/jaindb/blob/master/docs/images/Chart.png)
 
 # Installation
-For the current Scenario, we will use the published [Docker-Image](https://hub.docker.com/r/zanderr/jaindb/) as it includes [Redis](https://redis.io/).
+For the current Scenario, we will use the published [Docker-Image](https://hub.docker.com/r/zanderr/jaindb/) as it already includes [Redis](https://redis.io/) which is used to store the data.
 
 ## Pre-Requisites for Windows
 * Windows 10 (>1703) or Server 2016 with the "Container" feature installed
