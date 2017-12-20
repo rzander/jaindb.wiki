@@ -33,8 +33,7 @@ In the current example, we will use jaindb as an Inventory database.
 If your conatiner is runnig, you should find an "inventory.ps1" File in your published directory (d:\jaindb in the example).
 This file is a PowerShell example which collects most important data of a computer and uploads the data to jaindb.
 
-## Basics
-Read the next few chapter if you want to upload custom data.
+The next view chapters give you some basics on how to upload custom data.
 
 ### Object ID
 To identify the Computer, a unique identifier is required. Inventory.ps1 generates that id based on a hash value of the UUID, Domain and Computername. If any of these three values changes, a new ID is generated.
