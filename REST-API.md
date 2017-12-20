@@ -12,16 +12,15 @@ Resolves the Blockchain with all hashed values and returns the full object in JS
 
 Example:
 
-`http://server/full?%23Name=NUC1&index=1`
+`http://server/full?name=NUC1&index=1`
 
 # get differential between revisions
-`http://{URL}/diff?id={Id}[&index={revision}]`
-  
+`http://{URL}/diff?id={Id}[&index={revision}]`  
+`http://{URL}/diff?{lookupId}={LookupValue}[&index={revision}][&mode=0¦1]`  
 
-`http://{URL}/diff?{lookupId}={LookupValue}[&index={revision}]`
+>Diff Modes: Mode 0 returns the full object; Mode 1 returns in [jsondiffpatch](https://github.com/benjamine/jsondiffpatch) format  
 
-Example: 
-
+Example:  
 `http://server/diff?%23Name=NUC1&index=1`
 
 # Query Data
