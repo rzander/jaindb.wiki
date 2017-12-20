@@ -1,12 +1,13 @@
-This Quick-Start Guide will give you an example on how to upload Inventory data into jaindb and do some basic reporting. Jaindb is not limited to inventory data, you can upload whatever you want, but no everything makes sense... Jaindb is using a blockchain to guarantee the integrity of the data which is great for Inventory/Asset data.
+This Quick-Start Guide will give you an example on how to upload data into jaindb and do some basic reporting. In the following examples, Inventory data is used as data source. But jaindb is not limited to inventory data, you can upload whatever you want, but no everything makes sense... Jaindb is using a blockchain to guarantee the integrity of the data which is great for Inventory/Asset data where you want to keep a history for a long time.
 
 # Installation
-For the current Scenario, we will use the published Docker-Image.
-## PreRequisites for Windows
+For the current Scenario, we will use the published Docker-Image as it includes [Redis](https://redis.io/).
+
+## Pre-Requisites for Windows
 * Windows 10 (>1703) or Server 2016 with the "Container" feature installed
 * Docker
 * Internet connection to download the docker image
-* Directory to store the Redis-Database and configuration Files ("D:\jaindb" in my examples)
+* Directory on the Host to store the Redis-Database and configuration Files ("D:\jaindb" in my examples)
 
 ## Setup
 Get the latest Version of the jaindb image:
@@ -15,7 +16,7 @@ docker pull zanderr/jaindb
 ```
 
 The Docker-Variable "localURL" must point to the public URL of the published container (internal Port TCP:5000). In my example, I will publish the internal Port TCP:5000 to the public Port TCP:5000, so the URl is my IP of the host on port 5000.  
-If you want to [query](https://github.com/uglide/RedisDesktopManager) the Redis- DB, you should publish Port 6379 as well.  
+If you want to [query](https://github.com/uglide/RedisDesktopManager) the Redis-DB, you should publish Port 6379 as well.  
 
 Finally, let's redirect the internal path /app/wwwroot to an external directory d:\jaindb. This will redirect all important data to a directory on the host so we can rebuild the container without loosing data...!
 
@@ -33,6 +34,8 @@ If your conatiner is runnig, you should find an "inventory.ps1" File in your pub
 This file is a PowerShell example which collects most important data of a computer and uploads the data to jaindb.
 
 ## Basics
+Read the next few chapter if you want to upload custom data.
+
 ### Object ID
 To identify the Computer, a unique identifier is required. Inventory.ps1 generates that id based on a hash value of the UUID, Domain and Computername. If any of these three values changes, a new ID is generated.
 ```
