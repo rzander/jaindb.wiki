@@ -122,7 +122,7 @@ The JSON will is now ready to get upload by using the jaindb Rest-API:
 
 # Collect Inventory Data
 To feed jaindb, it's very easy to upload some inventory data from windows(10) clients.
-Just open a PowerShell command as Admin (required to collect System-Information) and run the following command (change the URL to reflect your Environment!):
+Just open a PowerShell command as Admin (required to collect System-Information) and run the following command (change the URL to reflect the IP or DNS-name of your Environment!):
 ``` 
 Invoke-RestMethod -Uri 'http://192.168.2.146:5000/getps' | iex
 ```
