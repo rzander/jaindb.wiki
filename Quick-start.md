@@ -1,6 +1,6 @@
 # Installation
-For the current Scenario, we will use the Docker-Container as it's easy to setup.
-## PreRequisites
+For the current Scenario, we will use the published Docker-Image.
+## PreRequisites for Windows
 * Windows 10 (>1703) or Server 2016 with the "Container" feature installed
 * Docker
 * Internet connection to download the docker image
@@ -21,3 +21,75 @@ Configure and run the container:
 ```
 docker run --name jaindb -d -e "localURL=http://192.168.2.146:5000" -p 5000:5000/tcp -p 6379:6379/tcp -v d:/jaindb:/app/wwwroot zanderr/jaindb
 ```
+
+# Configure
+In the current example, we will use jaindb as an Inventory database.
+If your conatiner is runnig, you should find an "inventory.ps1" File in your published directory (d:\jaindb in the example).
+This file is a PowerShell example which collects most important data of a computer and uploads the data to jaindb.
+
+## Basics
+### Object ID
+To identify the Computer, a unique identifier is required. Inventory.ps1 generates that id based on a hash value of the UUID, Domain and Computername. If any of these three values changes, a new ID is generated.
+```
+function GetMyID {
+    $uuid = getinv -Name "Computer" -WMIClass "win32_ComputerSystemProduct" -Properties @("#UUID")
+    $comp = getinv -Name "Computer" -WMIClass "win32_ComputerSystem" -Properties @("Domain", "#Name") -AppendProperties $uuid 
+    return GetHash($comp | ConvertTo-Json -Compress)
+}
+```
+
+### Key-Names
+Every Object in jaindb can have one or many Key-Names which are used to find an Object by using common names or values.
+The Key-Names are Root-Properties on the Object starting with a '#' (hashsign). 
+
+The inventory.ps1 example generates Key-Names for the following values:
+* #id
+* #UUID
+* #Name
+* #SerialNumber
+* #MAC (all IP-Enabled MAC addresses)
+
+```
+function SetID {
+    Param(
+        [ref]
+        $AppendObject )
+
+    if ($AppendObject.Value -ne $null) {
+        $AppendObject.Value | Add-Member -MemberType NoteProperty -Name "#id" -Value (GetMyID) -ea SilentlyContinue
+        $AppendObject.Value | Add-Member -MemberType NoteProperty -Name "#UUID" -Value (getinv -Name "Computer" -WMIClass "win32_ComputerSystemProduct" -Properties @("#UUID"))."#UUID" -ea SilentlyContinue
+        $AppendObject.Value | Add-Member -MemberType NoteProperty -Name "#Name" -Value (getinv -Name "Computer" -WMIClass "win32_ComputerSystem" -Properties @("Name"))."Name" -ea SilentlyContinue
+        $AppendObject.Value | Add-Member -MemberType NoteProperty -Name "#SerialNumber" -Value (getinv -Name "Computer" -WMIClass "win32_SystemEnclosure" -Properties @("SerialNumber"))."SerialNumber" -ea SilentlyContinue
+        $AppendObject.Value | Add-Member -MemberType NoteProperty -Name "#MAC" -Value (get-wmiobject -class "Win32_NetworkAdapterConfiguration" | Where {($_.IpEnabled -Match "True")}).MACAddress.Replace(':', '-')
+        return $null
+    }   
+}
+```
+## Static data
+jaindb will keep the history of all uploaded objects. To benefit from data deduplication, it's recommended to tag static attributes with a '#' prefix. Static data are all attributes which are unique on a device. Example:
+```
+BuildNumber        : 16299
+BootDevice         : \Device\HarddiskVolume3
+Caption            : Microsoft Windows 10 Enterprise
+CodeSet            : 1252
+CountryCode        : 41
+@CurrentTimeZone   : 60
+EncryptionLevel    : 256
+Locale             : 0807
+Manufacturer       : Microsoft Corporation
+MUILanguages       : {en-US}
+OperatingSystemSKU : 4
+OSArchitecture     : 64-bit
+OSLanguage         : 1033
+SystemDrive        : C:
+Version            : 10.0.16299
+#InstallDate       : 22.10.2017 13:24:00
+@LastBootUpTime    : 13.12.2017 19:54:16
+```
+As you can see, 'InstallDate' is tagged as static data as every computer may have a different installdate.
+Additionally, we can tag attributes with the sign '@' from beeing excluded of the data archive and blockchain.
+This is helpful for attributes that are not relevant for history or change frequently.
+
+
+## Inventory Data
+Every inventory class like OS, BIOS, CPU etc. must be a child Object. 
