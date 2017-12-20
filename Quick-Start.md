@@ -1,4 +1,4 @@
-This Quick-Start Guide will give you an example on how to upload data into jaindb and do some basic reporting. In the following examples, Inventory data is used as data source. But jaindb is not limited to inventory data, you can upload whatever you want... but no everything makes sense... Jaindb is using a blockchain to guarantee the integrity of the data which is great for Inventory/Asset data where you want to keep an auditable history for a long time.
+This Guide will give you an example on how to setup and upload data into jaindb and do some basic reporting. In the following examples, Inventory data is used as data source. But jaindb is not limited to inventory data, you can upload whatever you want... but no everything makes sense... Jaindb is using a blockchain to guarantee the integrity of the data which is great for Inventory/Asset data where you want to keep an auditable history for a long time.
 
 Windows 10 Servicing example by using [Power-BI](https://powerbi.microsoft.com) with jaindb:
 ![Chart](https://github.com/rzander/jaindb/blob/master/docs/images/Chart.png)
