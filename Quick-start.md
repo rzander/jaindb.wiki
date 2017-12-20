@@ -154,7 +154,7 @@ If you want to know all current Computernames and Operating-Systems in your jain
 `PS C:\WINDOWS\system32> Invoke-RestMethod -Uri 'http://192.168.2.146:5000/query?OS.Caption,OS.Version&$select=%23Name,_date'`
 
 To also get historical data to e.g. chart the progress of your Win10 rollout:   
-`PS C:\WINDOWS\system32> Invoke-RestMethod -Uri 'http://192.168.2.146:5000/queryall?OS.Caption,OS.Version&$select=%23Name,_date'`
+`Invoke-RestMethod -Uri 'http://192.168.2.146:5000/queryall?OS.Caption,OS.Version&$select=%23Name,_date'`
 
 Sometimes it's also important to know what has changed. The current example gets the difference from current data to index 2:  
 `Invoke-RestMethod -Uri "http://192.168.2.146:5000/diff?name=$($env:Computername)&index=2,mode=0"`
