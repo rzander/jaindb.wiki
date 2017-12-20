@@ -108,7 +108,7 @@ Storing "free Disk space" in bytes is not very useful as with every check that v
 * Disk size
 * total Memory size  
 
-as in these cases it's fine if we know the rounded size in gigabytes.
+as in these cases it's fine if we know the rounded size.
 > Note: Normalizing data will help to deduplicate data where the exact value is not important.
 
 ## Get Inventory Data
