@@ -16,7 +16,7 @@ docker pull zanderr/jaindb
 ```
 
 The Docker-Variable "localURL" must point to the public URL of the published container (internal Port TCP:5000). In my example, I will publish the internal Port TCP:5000 to the public Port TCP:5000, so the URl is my IP of the host on port 5000.  
-If you want to [query](https://github.com/uglide/RedisDesktopManager) the Redis-DB, you should publish Port 6379 as well.  
+If you want to [query](https://github.com/uglide/RedisDesktopManager) the Redis-DB directly, you should publish Port 6379 as well.  
 
 Finally, let's redirect the internal path /app/wwwroot to an external directory d:\jaindb. This will redirect all important data to a directory on the host so we can rebuild the container without loosing data...!
 
