@@ -65,8 +65,8 @@ function SetID {
     }   
 }
 ```
-## Static data
-jaindb will keep the history of all uploaded objects. To benefit from data deduplication, it's recommended to tag static attributes with a '#' prefix. Static data are all attributes which are unique on a device. Example:
+## Dynamic data
+jaindb will keep the history of all uploaded objects. To benefit from data deduplication, it's recommended to tag dynamic attributes with a '#' prefix. Dynamic data are all attributes which are unique on a device. Example:
 ```
 BuildNumber        : 16299
 BootDevice         : \Device\HarddiskVolume3
@@ -86,9 +86,19 @@ Version            : 10.0.16299
 #InstallDate       : 22.10.2017 13:24:00
 @LastBootUpTime    : 13.12.2017 19:54:16
 ```
-As you can see, 'InstallDate' is tagged as static data as every computer may have a different installdate.
-Additionally, we can tag attributes with the sign '@' from beeing excluded of the data archive and blockchain.
+As you can see, 'InstallDate' is tagged as dynamic data as every computer may have a different installdate.
+Additionally, we can tag attributes with the sign '@' from beeing excluded from the data archive and blockchain.
 This is helpful for attributes that are not relevant for history or change frequently.
+
+> Note: Choose the required data attributes with care and tag dynamic data and short time date as it has a huge impact of the database size.
+
+## Normalize values
+Storing "free Disk space" in bytes is not very useful as with every check that value will change. Inventory.ps1 will 'Normalize' or 'Round' integer values that are not very important. Example:
+* free Disk Space
+* Disk size
+* total Memory size
+as in these cases it's fine if we know the Disk size in gigabytes.
+> Note: Normalizing data will help to deduplicate data where the exact value is not important.
 
 
 ## Inventory Data
