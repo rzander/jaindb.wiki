@@ -30,13 +30,13 @@ Jaindb is now up and running (hopefully). If you directly want to upload some in
 
 # Configure
 In the current example, we will use jaindb as an Inventory database.
-If your conatiner is runnig, you should find an "inventory.ps1" File in your published directory (d:\jaindb in the example).
+If your container is runnig, you should find an "inventory.ps1" File in your published directory (d:\jaindb in the example).
 This file is a PowerShell example which collects most important data of a computer and uploads the data to jaindb.
 
 The next view chapters give you some basics on how to upload custom data.
 
 ### Object ID
-To identify the Computer, a unique identifier is required. Inventory.ps1 generates that id based on a hash value of the UUID, Domain and Computername. If any of these three values changes, a new ID is generated.
+To identify the Computer, a unique identifier is required. Inventory.ps1 generates that id based on a hash value of the UUID, Domain and Computer name. If any of these three values changes, a new ID is generated.
 ```
 function GetMyID {
     $uuid = getinv -Name "Computer" -WMIClass "win32_ComputerSystemProduct" -Properties @("#UUID")
@@ -47,7 +47,7 @@ function GetMyID {
 
 ### Key-Names
 Every Object in jaindb can have one or many Key-Names which are used to find an Object by using common names or values.
-Key-Names are Root-Properties on the Object starting with a '#' (hashsign). 
+Key-Names are Root-Properties on the Object starting with a '#' (hash sign). 
 
 The inventory.ps1 example generates Key-Names for the following values:
 * #id
@@ -94,7 +94,7 @@ Version            : 10.0.16299
 @LastBootUpTime    : 13.12.2017 19:54:16
 ```
 As you can see, 'InstallDate' is tagged as dynamic data as every computer may have a different installdate.
-Additionally, we can tag attributes with the sign '@' from beeing excluded from the data archive and blockchain.
+Additionally, we can tag attributes with the sign '@' from being excluded from the data archive and blockchain.
 This is helpful for attributes that are not relevant for history or change frequently.
 
 > Note: Choose the required data attributes with care and tag dynamic data and short time date as it has a huge impact of the database size.
@@ -140,9 +140,9 @@ Device ID: 9qZpJhJqeRB2nZKCjX5i5MV5L
 jaindb validates your data and appends a new block on the blockchain of your device.
 
 # Query
-Jaindb provied a REST-API to query the uploaded data. Please check the [REST-API](https://github.com/rzander/jaindb/wiki/REST-API) refrence for all options.
+Jaindb provies a REST-API to query the uploaded data. Please check the [REST-API](https://github.com/rzander/jaindb/wiki/REST-API) reference for all available options.
 
-> Note: The following examples are using PowerShell, but you can also use PowerBI or any other tool that can handle JSON results.
+> Note: The following examples are using PowerShell, but you can also use [Power-BI](https://powerbi.microsoft.com) or any other tool that can handle JSON results as a reporting tool.
 
 Let's get back the date we have uploaded:  
 `Invoke-RestMethod -Uri "http://192.168.2.146:5000/full?name=$($env:Computername)"`
