@@ -1,7 +1,7 @@
 This Quick-Start Guide will give you an example on how to upload data into jaindb and do some basic reporting. In the following examples, Inventory data is used as data source. But jaindb is not limited to inventory data, you can upload whatever you want... but no everything makes sense... Jaindb is using a blockchain to guarantee the integrity of the data which is great for Inventory/Asset data where you want to keep an auditable history for a long time.
 
 # Installation
-For the current Scenario, we will use the published Docker-Image as it includes [Redis](https://redis.io/).
+For the current Scenario, we will use the published [Docker-Image](https://hub.docker.com/r/zanderr/jaindb/) as it includes [Redis](https://redis.io/).
 
 ## Pre-Requisites for Windows
 * Windows 10 (>1703) or Server 2016 with the "Container" feature installed
