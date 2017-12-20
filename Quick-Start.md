@@ -95,7 +95,7 @@ Version            : 10.0.16299
 ```
 As you can see, 'InstallDate' is tagged as dynamic data as every computer may have a different installdate.
 Additionally, we can tag attributes with the sign '@' from being excluded from the data archive and blockchain.
-This is helpful for attributes that are not relevant for history or change frequently.
+This is helpful for attributes that are not relevant for history or change frequently. **@** Attributes are only stored in cache and will be deleted if they are not refreshed within 60 Days.
 
 > Note: Choose the required data attributes with care and tag dynamic data and short time date as it has a huge impact of the database size.
 
