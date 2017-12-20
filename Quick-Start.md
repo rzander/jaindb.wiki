@@ -106,8 +106,8 @@ This is helpful for attributes that are not relevant for history or change frequ
 Storing "free Disk space" in bytes is not very useful as with every check that value will change. Inventory.ps1 will 'Normalize' or 'Round' integer values that are not very important. Example:
 * free Disk Space
 * Disk size
-* total Memory size
-as in these cases it's fine if we know the Disk size in gigabytes.
+* total Memory size  
+as in these cases it's fine if we know the rounded size in gigabytes.
 > Note: Normalizing data will help to deduplicate data where the exact value is not important.
 
 ## Get Inventory Data
