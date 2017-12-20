@@ -15,12 +15,15 @@ docker pull zanderr/jaindb
 The Docker-Variable "localURL" must point to the public URL of the published container (internal Port TCP:5000). In my example, I will publish the internal Port TCP:5000 to the public Port TCP:5000, so the URl is my IP of the host on port 5000.  
 If you want to [query](https://github.com/uglide/RedisDesktopManager) the Redis- DB, you should publish Port 6379 as well.  
 
-Finally, let's redirect the internal path /app/wwwroot to an external directory d:\jaindb. This will redirect all important data to a directory on the host so we can rebuild the conatiner without loosing data...!
+Finally, let's redirect the internal path /app/wwwroot to an external directory d:\jaindb. This will redirect all important data to a directory on the host so we can rebuild the container without loosing data...!
 
 Configure and run the container:
 ```
 docker run --name jaindb -d -e "localURL=http://192.168.2.146:5000" -p 5000:5000/tcp -p 6379:6379/tcp -v d:/jaindb:/app/wwwroot zanderr/jaindb
 ```
+
+Jaindb is now up and running (hopefully). If you directly want to upload some inventory data, jump over to the section:  
+[**Collect Inventory Data**](https://github.com/rzander/jaindb/wiki/Quick-start/_edit#collect-inventory-data)
 
 # Configure
 In the current example, we will use jaindb as an Inventory database.
@@ -40,7 +43,7 @@ function GetMyID {
 
 ### Key-Names
 Every Object in jaindb can have one or many Key-Names which are used to find an Object by using common names or values.
-The Key-Names are Root-Properties on the Object starting with a '#' (hashsign). 
+Key-Names are Root-Properties on the Object starting with a '#' (hashsign). 
 
 The inventory.ps1 example generates Key-Names for the following values:
 * #id
@@ -100,6 +103,36 @@ Storing "free Disk space" in bytes is not very useful as with every check that v
 as in these cases it's fine if we know the Disk size in gigabytes.
 > Note: Normalizing data will help to deduplicate data where the exact value is not important.
 
+## Get Inventory Data
+Every inventory class like OS, BIOS, CPU etc. must be a child Object of the Root-Object: The following part of Inventory.ps1 does generate the Root-Object: `$object = New-Object PSObject`. 
 
-## Inventory Data
-Every inventory class like OS, BIOS, CPU etc. must be a child Object. 
+To simplify attribute tagging, inventory.ps1 contains the function "**getinv**" to collect and tag attributes.  
+Example:  
+`getinv -Name "BIOS" -WMIClass "win32_BIOS" -Properties @("Name", "Manufacturer", "Version", "#SerialNumber") -AppendObject ([ref]$object)`
+In this case, the class "BIOS" will be added (by using -AppendObject) to the Root-Object.
+
+## Convert to JSON and upload
+Jaindb can only handle JSON Objects. One of the last steps in invetory.ps1 will convert the $object into a JSON string:  
+`$con = $object | ConvertTo-Json -Compress`
+
+The JSON will is now ready to get upload by using the jaindb Rest-API:  
+`Invoke-RestMethod -Uri "%LocalURL%/upload/$($id)" -Method Post -Body $con -ContentType "application/json; charset=utf-8"
+`
+> "%LocalURL%" will be automatically replaced with the Docker-Variable if you are using the 'getps' method of the REST-API
+
+# Collect Inventory Data
+To feed jaindb, it's very easy to upload some inventory data from windows(10) clients.
+Just open a PowerShell command as Admin (required to collect System-Information) and run the following command (change the URL to reflect your Environment!):
+``` 
+Invoke-RestMethod -Uri 'http://192.168.2.146:5000/getps' | iex
+```
+The command will get and run the inventory.ps1 PowerShell-Script from your published directory (d:\jaindb in the example).
+
+As a result, you will receive your Device ID and the Hash of your uploaded data:
+```
+Device ID: 9qZpJhJqeRB2nZKCjX5i5MV5L
+9qZdT7xPUyW7HrpFgq7YKPj4d
+```
+jaindb validates your data and appends a new block on the blockchain of your device.
+
+# Query
