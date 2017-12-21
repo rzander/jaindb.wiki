@@ -148,7 +148,7 @@ Jaindb provies a REST-API to query the uploaded data. Please check the [REST-API
 
 > Note: The following examples are using PowerShell, but you can also use [Power-BI](https://powerbi.microsoft.com) or any other tool that can handle JSON results as a reporting tool.
 
-Let's get back the date we have uploaded:  
+Let's get back the data we have uploaded:  
 `Invoke-RestMethod -Uri "http://192.168.2.146:5000/full?name=$($env:Computername)"`
 
 This will return the inventory from cache, so it includes the attributes tagged with '@'  
