@@ -30,6 +30,8 @@ docker run --name jaindb -d -e "localURL=http://192.168.2.146:5000" -p 5000:5000
 
 Jaindb is now up and running (hopefully). If you directly want to upload some inventory data, jump over to the section:  
 
+**If you want to know more details about the JSON format, check the Wiki-Page: [Data-Format](https://github.com/rzander/jaindb/wiki/Data-Format)**
+
 # Collect Inventory Data
 To feed jaindb, it's very easy to upload some inventory data from windows(10) clients.
 Just open a PowerShell command as Admin (required to collect System-Information) and run the following command (change the URL to reflect the IP or DNS-name of your Environment!):
