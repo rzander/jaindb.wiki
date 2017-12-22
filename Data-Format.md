@@ -1,4 +1,4 @@
-# Configure
+# Configuration
 In the current example, we will use jaindb as an Inventory database.
 If your container is runnig, you should find an "inventory.ps1" File in your published directory (d:\jaindb in the example).
 This file is a PowerShell example which collects most important data of a computer and uploads the data to jaindb.
