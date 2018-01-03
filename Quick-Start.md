@@ -28,7 +28,7 @@ Configure and run the container:
 docker run --name jaindb -d -e "localURL=http://192.168.2.146:5000" -p 5000:5000/tcp -p 6379:6379/tcp -v d:/jaindb:/app/wwwroot zanderr/jaindb
 ```
 
-Jaindb is now up and running (hopefully). If you directly want to upload some inventory data, jump over to the section:  
+Jaindb is now up and running (hopefully)... 
 
 **If you want to know more details about the JSON format, check the Wiki-Page: [Data-Format](https://github.com/rzander/jaindb/wiki/Data-Format)**
 
