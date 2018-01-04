@@ -39,4 +39,7 @@ Get all index,timestamp and hashid for a specific device.
 `http://{URL}/history?{lookupId}={LookupValue}`
 
 
+# Export
+Eports all blocks of all blockchains and upload to another JainDB. This is required if something does chain on the blockchain logic or if you want to change the hash algorythm etc.   
+`http://{URL}/export?url={URL encoded target URL}`
 
