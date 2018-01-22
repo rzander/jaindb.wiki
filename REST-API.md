@@ -40,6 +40,8 @@ Get all index,timestamp and hashid for a specific device.
 
 
 # Export
-Eports all blocks of all blockchains and upload to another JainDB. This is required if something does chain on the blockchain logic or if you want to change the hash algorythm etc.   
-`http://{URL}/export?url={URL encoded target URL}`
+Eports all blocks of all blockchains and upload to another JainDB. This is required if something does chain on the blockchain logic or if you want to change the hash algorythm etc.    
+`http://{URL}/export?url={URL encoded target URL}[&remove={Jpath;Jpath}]`
+
+To remove objects during export, the "remove" option can be used to specify a JPath of an Object or Attribute. 
 
