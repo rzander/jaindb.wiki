@@ -25,7 +25,7 @@ Finally, let's redirect the internal path /app/wwwroot to an external directory 
 
 Configure and run the container:
 ```
-docker run --name jaindb -d -e "localURL=http://192.168.2.146:5000" -p 5000:5000/tcp -p 6379:6379/tcp -v d:/jaindb:/app/wwwroot zanderr/jaindb
+docker run --name jaindb -d -e "localURL=http://192.168.2.146" -e "WebPort=5000" -p 5000:5000/tcp -p 6379:6379/tcp -v d:/jaindb:/app/wwwroot zanderr/jaindb
 ```
 
 Jaindb is now up and running (hopefully)... 
