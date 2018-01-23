@@ -71,3 +71,4 @@ To include historical data to e.g. chart the progress of your Win10 rollout:
 Sometimes it's also important to know what has changed. The current example gets the difference from current data to index 2:  
 `Invoke-RestMethod -Uri "http://192.168.2.146:5000/diff?name=$($env:Computername)&index=2,mode=0"`
 
+![jainDB.gif](https://github.com/rzander/jaindb/blob/master/docs/images/jaindb.gif)
