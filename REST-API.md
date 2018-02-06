@@ -18,7 +18,7 @@ Upload a new or existing object where {Id} is the identifier of the object.
 
 Return value is the hash of the uploaded Object.
 
-# Get full Data
+# Get full Data [GET]
 Resolves the Blockchain with all hashed values and returns the full object in JSON Format.  
 `http://{URL}/full?id={Id}[&index={revision}]`
 
@@ -28,7 +28,7 @@ Example:
 
 `http://server/full?name=NUC1&index=1`
 
-# get differential between revisions
+# get differential between revisions [GET]
 `http://{URL}/diff?id={Id}[&index={revision}]`  
 `http://{URL}/diff?{lookupId}={LookupValue}[&index={revision}][&mode=0¦1]`  
 
@@ -37,23 +37,22 @@ Example:
 Example:  
 `http://server/diff?name=NUC1&index=1`
 
-# Query Data
+# Query Data [GET]
 `http://{URL}/query?OS.Caption,OS.Version&$select=%23Name,_date`
 
-## Query Data including History
+## Query Data including History [GET]
 `http://{URL}/queryAll?OS.Caption,OS.Version&$select=%23Name,_date`
 
-# Search
+# Search [GET]
 `http://{URL}/search?{free text}&$select=%23Name`
 
-# Show History
+# Show History [GET]
 Get all index,timestamp and hashid for a specific device.  
 `http://{URL}/history?id={Id}[&index={revision}]`
 
 `http://{URL}/history?{lookupId}={LookupValue}`
 
-
-# Export
+# Export [GET]
 Eports all blocks of all blockchains and upload to another JainDB. This is required if something does chain on the blockchain logic or if you want to change the hash algorythm etc.    
 `http://{URL}/export?url={URL encoded target URL}[&remove={Jpath;Jpath}]`
 
