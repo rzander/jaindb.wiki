@@ -1,6 +1,20 @@
-# Upload Data
+# Upload Data [POST]
 Upload a new or existing object where {Id} is the identifier of the object.  
 `http://{URL}/upload/{Id}`
+
+Return value is the hash of the uploaded Object.
+
+PowerShell example (*$id* is the Identifier and *$con* is the JSON string):   
+```
+Invoke-RestMethod -Uri "http://localhost:5000/upload/$($id)" -Method Post -Body $con -ContentType "application/json; charset=utf-8"
+```
+
+# Upload XML Data [POST]
+Upload a new or existing object where {Id} is the identifier of the object.  
+ 
+**Note: XML will be converted into JSON.**
+ 
+`http://{URL}/uploadxml/{Id}`
 
 Return value is the hash of the uploaded Object.
 
@@ -45,3 +59,6 @@ Eports all blocks of all blockchains and upload to another JainDB. This is requi
 
 To remove objects during export, the "remove" option can be used to specify a JPath of an Object or Attribute. 
 
+# XML2JSON [POST]
+Convert an XML Object into JSON and return the JSON without uploading to the blockchain.
+`http://{URL}/xml2json`
