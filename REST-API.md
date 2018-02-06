@@ -38,10 +38,16 @@ Example:
 `http://server/diff?name=NUC1&index=1`
 
 # Query Data [GET]
+`http://{URL}/query?[JSONPath,..][&$select={KeyName,..}]`
+  
+Example:  
 `http://{URL}/query?OS.Caption,OS.Version&$select=%23Name,_date`
 
 ## Query Data including History [GET]
-`http://{URL}/queryAll?OS.Caption,OS.Version&$select=%23Name,_date`
+`http://{URL}/queryall?[JSONPath,..][&$select={KeyName,..}]`
+
+Example:  
+`http://{URL}/queryall?OS.Caption,OS.Version&$select=%23Name,_date`
 
 # Search [GET]
 `http://{URL}/search?{free text}&$select=%23Name`
