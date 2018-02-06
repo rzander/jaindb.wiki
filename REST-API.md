@@ -28,7 +28,7 @@ Example:
 
 `http://server/full?name=NUC1&index=1`
 
-# get differential between revisions [GET]
+# Get differential between revisions [GET]
 `http://{URL}/diff?id={Id}[&index={revision}]`  
 `http://{URL}/diff?{lookupId}={LookupValue}[&index={revision}][&mode=0¦1]`  
 
