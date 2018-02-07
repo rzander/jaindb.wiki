@@ -39,14 +39,14 @@ Example:
 
 # Query Data [GET]
 Get all Objects from the latest block in the chain. Use a JSONPath to filter the result.
-`http://{URL}/query?[JSONPath,..][&$select={KeyName,..}]`
+`http://{URL}/query?[JSONPath,..][&$select={KeyName,..}][&$exclude={KeyName,..}]`
   
 Example:  
-`http://{URL}/query?OS.Caption,OS.Version&$select=%23Name,_date`
+`http://{URL}/query?OS&$select=%23Name,_date&$exclude=$..MUILanguages`
 
 # Query Data including History [GET]
 Get all Objects from **all** blocks in the chain. Use a JSONPath to filter the result.
-`http://{URL}/queryall?[JSONPath,..][&$select={KeyName,..}]`
+`http://{URL}/queryall?[JSONPath,..][&$select={KeyName,..}][&$exclude={KeyName,..}]`
 
 Example:  
 `http://{URL}/queryall?OS.Caption,OS.Version&$select=%23Name,_date`
