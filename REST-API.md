@@ -71,3 +71,7 @@ To remove objects during export, the "remove" option can be used to specify a JP
 # XML2JSON [POST]
 Convert an XML Object into JSON and return the JSON without uploading to the blockchain.
 `http://{URL}/xml2json`
+
+# Validate [Get]
+This function is for testing/validation only. It compares the data stored in the blockchain with the cached full data and returns "true" if the hash is the same or "false" if they are different.
+`http://{URL}/validate?id={Id}`
