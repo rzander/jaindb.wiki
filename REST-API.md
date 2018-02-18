@@ -70,9 +70,9 @@ Get all index,timestamp and hashid for a specific device.
 `http://{URL}/history?{lookupId}={LookupValue}`
 
 # get all Changes [GET]
-Get all Objects that have changed within a specifc timespan (default 24h).
-Changetyp:  0 = new; 1 = update; -1 = all
-The Timespan Format is separated by '-'. e.g "1-05-00-00" = 1day 5Hours
+Get all Objects that have changed within a specifc timespan (default 24h).  
+Changetyp:  0 = new; 1 = update; -1 = all  
+The Timespan Format is separated by '-'. e.g "1-05-00-00" = 1day 5Hours  
 `http://localhost:5000/changes?[age={timespan}][&changetype=-1|0|1]`
 
 Example:
