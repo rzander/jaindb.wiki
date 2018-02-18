@@ -76,8 +76,13 @@ The Timespan Format is separated by '-'. e.g "1-05-00-00" = 1day 5Hours
 `http://localhost:5000/changes?[age={timespan}][&changetype=-1|0|1]`
 
 Example:
-Get only new Objects created within the last 5h
+Get only new Objects created within the last 5h  
 `http://localhost:5000/changes?age=5-00-00&changetype=0`
+
+PowerShell to get all modified objects from the last 10 hours
+```
+(Invoke-WebRequest -Uri "http://localhost:5000/changes?age=10-0-0&changetype=1").Content | ConvertFrom-Json
+```
 
 # Export [GET]
 Eports all blocks of all blockchains and upload to another JainDB. This is required if something does chain on the blockchain logic or if you want to change the hash algorythm etc.    
