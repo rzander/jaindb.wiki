@@ -29,13 +29,20 @@ Example:
 `http://server/full?name=NUC1&index=1`
 
 # Get differential between revisions [GET]
-`http://{URL}/diff?id={Id}[&index={revision}]`  
+`http://{URL}/diff?id={Id}[&index={revision}]|[&lindex={left revision}&rindex={right revision}]`  
 `http://{URL}/diff?{lookupId}={LookupValue}[&index={revision}][&mode=0¦1]`  
 
 >Diff Modes: Mode 0 returns the full object; Mode 1 returns in [jsondiffpatch](https://github.com/benjamine/jsondiffpatch) format  
 
 Example:  
 `http://server/diff?name=NUC1&index=1`
+
+# Get visual differential between revisions [GET]
+`http://{URL}/diffvis?id={Id}[&index={revision}]|[&lindex={left revision}&rindex={right revision}]`  
+`http://{URL}/diffvis?{lookupId}={LookupValue}[&index={revision}]|[&lindex={left revision}&rindex={right revision}]`  
+
+Example:  
+`http://server/diffvis?name=NUC1`
 
 # Query Data [GET]
 Get all Objects from the latest block in the chain. Use a JSONPath to filter the result.
