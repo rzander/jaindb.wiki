@@ -58,10 +58,10 @@ Example:
 
 # Query Data [GET]
 Get all Objects from the latest block in the chain. Use a JSONPath to filter the result.
-`http://{URL}/query?[JSONPath,..][&$select={KeyName,..}][&$exclude={KeyName,..}] -Credential $cred`
+`http://{URL}/query?[JSONPath,..][&$select={KeyName,..}][&$exclude={KeyName,..}][&$where={filter}] -Credential $cred`
   
 Example:  
-`http://{URL}/query?OS&$select=%23Name,_date&$exclude=$..MUILanguages -Credential $cred`
+`http://{URL}/query?OS&$select=%23Name,_date&$exclude=$..MUILanguages&$where=OS.BuildNumber==17134 -Credential $cred`
 
 # Query Data including History [GET]
 Get all Objects from **all** blocks in the chain. Use a JSONPath to filter the result.
