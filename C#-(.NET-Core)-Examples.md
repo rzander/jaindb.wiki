@@ -6,6 +6,7 @@ Required Nuget references:
 Additionally, you need at least one Storage-Provider
 - [jaindb.storage.FileStore](https://www.nuget.org/packages/jaindb.storage.FileStore/)
 - [jaindb.storage.Memory](https://www.nuget.org/packages/jaindb.storage.Memory/)
+- [jaindb.storage.Redis](https://www.nuget.org/packages/jaindb.storage.Redis/)
 - …
 
 You can also add multiple providers. In this case the providers are loaded in the order of the DLL Name (Plugin_*.dll).
