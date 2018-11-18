@@ -12,7 +12,7 @@ Additionally, you need at least one Storage-Provider
 - [jaindb.storage.RethinkDB](https://www.nuget.org/packages/jaindb.storage.RethinkDB/) (Preview)
 - …
 
-You can also add multiple providers. In this case the providers are loaded in the order of the DLL Name (Plugin_*.dll).
+You can also add multiple providers. In this case the providers are loaded in the order of the DLL Name (jaindb.storage.*.dll).
 The Memory Provider should always start first to act as a chache.
 
 >Note: Every provider requires a .json file with the same name as the DLL. If the File does not exists, a default configuration file will be generated on the first start.
