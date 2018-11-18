@@ -17,7 +17,7 @@ The Memory Provider should always start first to act as a chache.
 
 >Note: Every provider requires a .json file with the same name as the DLL. If the File does not exists, a default configuration file will be generated on the first start.
 
->Tip: start with the [jaindb.storage.FileStore](https://www.nuget.org/packages/jaindb.storage.FileStore/) Provider as this provider stores data in the local disk. 
+>Tip: start with the [jaindb.storage.FileStore](https://www.nuget.org/packages/jaindb.storage.FileStore/) provider as it stores data in the local disk and needs no further configuration. 
 
 Before you start, enable "**CopyLocalLockFileAssemblies**" in your .csproj File: 
 ```xml
