@@ -1,4 +1,4 @@
-JainDB can be used as an embedded noSQL (JSON) database in .Net Core applications.
+JainDB can be used as an embedded noSQL (JSON) database for .Net Core applications.
 
 Required Nuget references:
 - [jaindb.base](https://www.nuget.org/packages/jaindb.base/)
