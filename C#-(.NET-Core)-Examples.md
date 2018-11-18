@@ -25,14 +25,12 @@ Before you start, enable "**CopyLocalLockFileAssemblies**" in your .csproj File:
 ```
 This will enforce to copy all required DLL's (including the Storage Providers) to your output directory. Otherwise the Providers may store files in a directory outside of your project...
 
->Note: always load the available plugins by using `jaindb.jDB.loadPlugins();` 
-
-C# read and update example:
+C# example:
 ```csharp
         static void Main(string[] args)
         {
             Console.WriteLine("loading Storage-Providers:");
-            jaindb.jDB.loadPlugins();
+            jaindb.jDB.loadPlugins(); //never forget this step !
             Console.WriteLine("");
 
             //Genereate a test JSON
