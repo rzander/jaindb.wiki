@@ -63,6 +63,9 @@ Get all Objects from the latest block in the chain. Use a JSONPath to filter the
 Example:  
 `http://{URL}/query?OS&$select=%23Name,_date&$exclude=$..MUILanguages&$where=OS.BuildNumber==17134 -Credential $cred`
 
+>New: JSONPath ending with '[]' will convert result to an array:
+Example: `http://{URL}/query?LogicalDisk[]` will convert LogicalDisk result into an array.
+
 # Query Data including History [GET]
 Get all Objects from **all** blocks in the chain. Use a JSONPath to filter the result.
 `http://{URL}/queryall?[JSONPath,..][&$select={KeyName,..}][&$exclude={KeyName,..}] -Credential $cred`
