@@ -100,7 +100,7 @@ PowerShell to get all modified objects from the last 10 hours
 ```
 
 # Export [GET]
-Eports all blocks of all blockchains and upload to another JainDB. This is required if something does chain on the blockchain logic or if you want to change the hash algorythm etc.    
+Eports all blocks of all blockchains and upload to another JainDB. This is required if something does change on the blockchain logic or if you want to change the hash algorythm etc.    
 `http://{URL}/export?url={URL encoded target URL}[&remove={Jpath;Jpath}] -Credential $cred`
 
 To remove objects during export, the "remove" option can be used to specify a JPath of an Object or Attribute. 
